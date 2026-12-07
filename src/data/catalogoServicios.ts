@@ -51,7 +51,7 @@ export const SERVICIOS: Servicio[] = [
     id: 'app-panico',
     nombre: 'App de Pánico Ciudadano',
     descripcion:
-      'Aplicación móvil Android que el vecino de Pisco usa para enviar una alerta geolocalizada a la Central de Cámaras ante una emergencia. El gesto de pánico se activa con pulsaciones rápidas del botón de encendido y el despacho continúa aunque la pantalla esté apagada.',
+      'Aplicación móvil Android que el vecino de Pisco usa para enviar una alerta geolocalizada a la Central de Cámaras ante una emergencia. El gesto de pánico se activa con 5 o más pulsaciones seguidas del botón de encendido y el despacho continúa aunque la pantalla esté apagada.',
     icono: 'Smartphone',
     audiencia: 'ciudadano',
     criticidad: 'critica',
@@ -91,9 +91,10 @@ export const SERVICIOS: Servicio[] = [
       },
       {
         sintoma: 'El gesto de pánico no se detecta cuando el ciudadano lo hace.',
-        causa: 'Umbral demasiado alto, o el ciudadano no alcanza las 3 pulsaciones rápidas requeridas.',
+        causa:
+          'El ciudadano no llega a 5 pulsaciones seguidas, pulsa demasiado rápido (el teléfono junta varias en una) o hace pausas de más de 1,5 s. También ocurre si el teléfono usa ese botón para sus propias funciones (por ejemplo, Emergencia SOS o "Pulsar dos veces" en Samsung).',
         solucion:
-          'Registrar tomas SÍ con el gesto real y bajar el umbral según los datos del Calibrador. Confirmar con el ciudadano que se necesitan 3 pulsaciones rápidas seguidas.',
+          'Confirmar con el ciudadano que se necesitan 5 pulsaciones seguidas, a un ritmo de unas 2 por segundo; la alerta empieza en la 5.ª aunque siga pulsando. En Samsung, desactivar en Ajustes "Emergencia SOS → Pulsar la tecla lateral 5 veces" y "Tecla lateral → Pulsar dos veces". Mientras tanto puede usar el botón rojo de la app.',
       },
       {
         sintoma: 'La app consume mucha batería o se cierra sola.',
@@ -274,7 +275,7 @@ export const SERVICIOS: Servicio[] = [
         sintoma: 'No se registran las pulsaciones del botón de encendido.',
         causa: 'Android no entrega el botón de encendido como evento de tecla; se detecta mediante encendido/apagado de pantalla.',
         solucion:
-          'Es una limitación conocida de Android. Cada pulsación se registra como el par apagado + encendido de pantalla. Para máxima precisión, usar los botones de volumen como referencia.',
+          'Es una limitación conocida de Android. Cada cambio de pantalla (apagado o encendido) cuenta como una pulsación, por eso las pulsaciones muy rápidas o las que el sistema usa para sus propios gestos no se cuentan. Pedir al ciudadano un ritmo de unas 2 pulsaciones por segundo y revisar los ajustes del botón de encendido del teléfono.',
       },
     ],
   },
